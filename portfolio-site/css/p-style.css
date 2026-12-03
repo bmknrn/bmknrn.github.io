@@ -1,0 +1,285 @@
+body{
+	margin:0;
+	width:100%;
+	background-image:url("../image/背景透.png");
+}
+
+img{
+	max-width:100%;
+	height:auto;
+}
+
+.page{
+	width:100%;
+	max-width:1200px;
+	margin:0 auto;
+	box-sizing:border-box;
+}
+
+.top{
+	box-sizing:border-box;
+	width:100%;
+	max-width:1200px;
+	height:350px;
+	background-color:#FFFFFF;
+}
+
+.profile{
+	box-sizing:border-box;
+	width:560px;
+	height:900px;
+	margin:20px;
+	background-color:rgba(0,0,0,0);
+	float:left;
+}
+
+.skill{
+	box-sizing:border-box;
+	width:560px;
+	height:900px;
+	margin:20px;
+	background-color:rgba(0,0,0,0);
+	float:right;
+}
+
+.skill1{
+	position:relative;
+	width:280px;
+	height:380px;
+	margin-right:270px;
+	background-color:rgba(0,0,0,0);
+}
+
+.skill1 img {
+	position:absolute;
+	width:150px;
+	height:auto;
+	margin:0px;
+}
+
+.skill-img1{
+	top:250px;
+	left:20px;
+	margin:10px;
+}
+
+.skill-img2{
+	top:450px;
+	left:180px;
+	margin:10px;
+}
+
+.skill-img3{
+	top:650px;
+	right:140px;
+	margin:10px;
+}
+
+.logo1{
+	box-sizing:border-box;
+	width:350px;
+	height:150px;
+	margin-top:50px;
+	margin-left:410px;
+	margin-bottom:30px;
+	background-color:rgba(0,0,0,0);
+	float:left;
+}
+
+.work1{
+	box-sizing:border-box;
+	width:360px;
+	height:509px;
+	margin:20px;
+	background-color:rgba(0,0,0,0);
+	overflow:hidden;
+	float:left;
+}
+
+.work2{
+	box-sizing:border-box;
+	width:360px;
+	height:509px;
+	margin:20px;
+	background-color:rgba(0,0,0,0);
+	overflow:hidden;
+	float:left;
+}
+
+.work3{
+	box-sizing:border-box;
+	width:360px;
+	height:509px;
+	margin:20px;
+	background-color:rgba(0,0,0,0);
+	overflow:hidden;
+	float:left;
+}
+
+.logo2{
+	box-sizing:border-box;
+	width:350px;
+	height:150px;
+	margin-top:80px;
+	margin-left:440px;
+	background-color:rgba(0,0,0,0);
+	float:left;
+}
+
+.illust{
+	box-sizing:border-box;
+	width:730px;
+	height:270px;
+	margin-top:30px;
+	margin-left:240px;
+	margin-right:350px;
+	margin-bottom:200px;
+	background-color:rgba(0,0,0,0);
+	text-align:center;
+}
+
+#image-big{
+	display:none;
+	position:fixed;
+	top:0;
+	left:0;
+	width:100%;
+	height:100%;
+	background-color:rgba(0,0,0,0.8);
+	justify-content:center;
+	align-items:center;
+	z-index:1000;
+	opacity:0;
+	transition:opacity 0.3s ease;
+}
+
+#big-image{
+	max-width:90%;
+	max-height:90%;
+	width:auto;
+	height:auto;
+	object-fit:contain;
+	cursor:zoom-out;
+	transform:scale(0.3);
+	transition:transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#image-big.show{
+	opacity:1;
+}
+
+#image-big.show #big-image{
+	transform:scale(1);
+}
+
+.zoom-img{
+	cursor:zoom-in;
+}
+
+.slider-button{
+	display:none;
+	position:absolute;
+	top:50%;
+	transform:translateY(-50%);
+	width:50px;
+	height:50px;
+	border:none;
+	border-radius:50%;
+	background-color:rgba(0, 0, 0, 0.6);
+	color:white;
+	font-size:25px;
+	cursor:pointer;
+	z-index:1001;
+	justify-content:center;
+	align-items:center;
+}
+
+#image-big.logo-modal .slider-button{
+display:flex;
+}
+
+#image-big.flyer-modal .slider-button{
+	display: flex;
+}
+
+.slider-button.prev{
+	left:30px;
+}
+
+.slider-button.next{
+	right:30px;
+}
+
+.slider-button:hover{
+	background-color:rgba(0, 0, 0, 0.9);
+}
+
+.slider-button{
+	display:none;
+}
+
+#image-big.flyer-modal #big-image{
+	transition: none;
+}	/*チラシのスライドアニメーション*/
+
+#image-big.flyer-modal #big-image.slide-next{
+	animation: flyer-next 0.35s ease;
+}	/*次の画像：右から左へ入ってくる*/
+
+#image-big.flyer-modal #big-image.slide-prev {
+	animation: flyer-prev 0.35s ease;
+}	/*前の画像：左から右へ入ってくる*/
+
+@keyframes flyer-next {
+	from{
+		opacity: 0;
+		transform: translateX(60px);
+	}
+
+	to{
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes flyer-prev{
+	from{
+		opacity: 0;
+		transform: translateX(-60px);
+	}
+
+	to{
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+#image-big.logo-modal #big-image.slide-next{
+	animation: logo-next 0.35s ease;
+}		/*ロゴマーク：次の画像*/
+
+#image-big.logo-modal #big-image.slide-prev{
+	animation: logo-prev 0.35s ease;
+}		/*ロゴマーク：前の画像*/
+
+@keyframes logo-next{
+	from{
+		opacity:0;
+		transform:translateX(60px) scale(0.95);
+	}
+	to{
+		opacity:1;
+		transform:translateX(0) scale(1);
+	}
+}
+
+@keyframes logo-prev{
+	from{
+		opacity:0;
+		transform:translateX(-60px) scale(0.95);
+	}
+	to{
+		opacity:1;
+		transform:translateX(0) scale(1);
+	}
+}
